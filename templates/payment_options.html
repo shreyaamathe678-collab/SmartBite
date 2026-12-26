@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment Options | SmartBite</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf3;
+            margin: 0;
+            padding: 40px 15px;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 500px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #205342;
+        }
+
+        .option {
+            display: block;
+            text-align: left;
+            padding: 18px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            border-color: #205342;
+            background: #f5faf7;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #205342;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .amount {
+            font-size: 22px;
+            color: #205342;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Choose Payment Method</h1>
+
+        <p class="amount">Total Amount: ₹{{ total }}</p>
+
+        <form method="POST" action="{{ url_for('select_payment') }}">
+
+            <label class="option">
+                <input type="radio" name="payment_method"
+                       value="online" required>
+                <strong>Online UPI Payment</strong>
+                <p>Google Pay, PhonePe or Paytm</p>
+            </label>
+
+            <label class="option">
+                <input type="radio" name="payment_method"
+                       value="qr">
+                <strong>Scan QR Code</strong>
+                <p>Scan the SmartBite demo QR code</p>
+            </label>
+
+            <label class="option">
+                <input type="radio" name="payment_method"
+                       value="cash">
+                <strong>Cash at Canteen</strong>
+                <p>Pay when collecting your order</p>
+            </label>
+
+            <button type="submit">Continue</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>

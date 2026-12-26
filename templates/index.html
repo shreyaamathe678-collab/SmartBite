@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="theme-color" content="#173f32">
+
+    <title>SmartBite | College Canteen</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #fffaf3;
+            color: #26352d;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            background: #102f26;
+            color: white;
+            padding: 18px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+        }
+
+        nav h2 {
+            margin: 0;
+            font-size: 27px;
+            letter-spacing: 0.5px;
+        }
+
+        nav a {
+            color: #f8f4eb;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #e8b86d;
+        }
+
+
+        /* ================= HERO SECTION ================= */
+
+        .hero {
+            background: linear-gradient(
+                120deg,
+                #102f26,
+                #214d3b
+            );
+
+            padding: 65px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(231, 184, 109, 0.16);
+            color: #f0c77e;
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            color: #fffaf3;
+            font-size: clamp(38px, 5vw, 58px);
+            line-height: 1.12;
+            margin: 8px 0 20px;
+        }
+
+        .hero p {
+            color: #d5e1d8;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 22px;
+            background: #e8b86d;
+            color: #173f32;
+            padding: 15px 29px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-button:hover {
+            background: #f5d49a;
+            transform: translateY(-3px);
+        }
+
+        .hero-note {
+            color: #c3d3c8 !important;
+            font-size: 13px !important;
+            margin-top: 22px;
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            border-radius: 22px;
+            border: 4px solid rgba(255,255,255,0.12);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+
+        /* ================= MENU SECTION ================= */
+
+        .menu-section {
+            padding: 60px 7%;
+            text-align: center;
+        }
+
+        .section-label {
+            color: #bd792e;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            color: #173f32;
+            font-size: 32px;
+            margin: 5px 0 10px;
+        }
+
+        .section-description {
+            color: #777;
+            font-size: 15px;
+            margin-bottom: 38px;
+        }
+
+
+        /* ================= FOOD GRID ================= */
+
+        .food-container {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(225px, 1fr)
+            );
+
+            gap: 27px;
+            max-width: 1250px;
+            margin: 0 auto;
+        }
+
+
+        /* ================= FOOD CARD ================= */
+
+        .food-card {
+            background: white;
+            border-radius: 17px;
+            overflow: hidden;
+            text-align: left;
+            box-shadow: 0 5px 20px rgba(39, 61, 47, 0.08);
+            border: 1px solid #f0eadf;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(39, 61, 47, 0.15);
+        }
+
+        .food-card img {
+            width: 100%;
+            height: 205px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .food-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .food-details {
+            padding: 20px;
+        }
+
+        .food-card h3 {
+            color: #214d3b;
+            font-size: 19px;
+            margin: 0 0 15px;
+            min-height: 25px;
+        }
+
+        .price {
+            color: #bd792e;
+            font-size: 22px;
+            font-weight: 750;
+            margin: 0 0 17px;
+        }
+
+
+        /* ================= ADD TO CART ================= */
+
+        .food-card button {
+            width: 100%;
+            background: #173f32;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .food-card button:hover {
+            background: #36765a;
+        }
+
+
+        /* ================= DIVIDER ================= */
+
+        .menu-divider {
+            max-width: 1100px;
+            margin: 0 auto;
+            border: none;
+            border-top: 1px solid #e9dfd0;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #102f26;
+            color: #f8f4eb;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 25px;
+        }
+
+        footer h2 {
+            margin: 0 0 12px;
+            font-size: 25px;
+        }
+
+        footer p {
+            color: #d6e0d8;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .footer-line {
+            width: 55px;
+            height: 3px;
+            background: #e8b86d;
+            border-radius: 5px;
+            margin: 15px auto;
+        }
+
+
+        /* ================= MOBILE RESPONSIVE ================= */
+
+        @media(max-width: 700px) {
+
+            nav {
+                justify-content: center;
+                text-align: center;
+                padding: 16px 4%;
+            }
+
+            nav div {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 13px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 45px 6%;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero-photo {
+                height: 250px;
+            }
+
+            .menu-section {
+                padding: 45px 5%;
+            }
+
+            .section-title {
+                font-size: 27px;
+            }
+
+            .food-container {
+                grid-template-columns: repeat(
+                    auto-fit,
+                    minmax(155px, 1fr)
+                );
+
+                gap: 15px;
+            }
+
+            .food-card img {
+                height: 150px;
+            }
+
+            .food-details {
+                padding: 14px;
+            }
+
+            .food-card h3 {
+                font-size: 16px;
+            }
+
+            .price {
+                font-size: 19px;
+            }
+        }
+            /* SmartBite premium food cards */
+
+.food-card {
+    background: #fffaf3;
+    border: 1px solid #eee5d8;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(23,63,50,0.09);
+    transition: 0.25s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-4px);
+}
+
+.food-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    filter: saturate(1.2) contrast(1.05);
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+
+    <h2>🍽 SmartBite</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="#snacks">Snacks</a>
+        <a href="#beverages">Beverages</a>
+        <a href="{{ url_for('view_cart') }}">🛒 Cart</a>
+    </div>
+
+</nav>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="hero-text">
+
+            <span class="hero-tag">
+                YOUR CAMPUS FOOD DESTINATION
+            </span>
+
+            <h1>
+                Good Food.<br>
+                Great Mood. 😋
+            </h1>
+
+            <p>
+                Your favourite college canteen food,
+                just a few clicks away.
+            </p>
+
+            <p>
+                Order ahead, save time and enjoy more
+                of your break!
+            </p>
+
+            <a href="#snacks" class="hero-button">
+                Explore Our Menu →
+            </a>
+
+            <p class="hero-note">
+                Fresh favourites • Easy ordering • Less waiting
+            </p>
+
+        </div>
+
+
+        <div>
+    <img
+        class="hero-photo"
+        src="{{ url_for('static', filename='images/smartbite-banner.png') }}"
+        alt="SmartBite food platter"
+    >
+</div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= SNACKS SECTION ================= -->
+
+<section class="menu-section" id="snacks">
+
+    <p class="section-label">
+        SOMETHING DELICIOUS
+    </p>
+
+    <h2 class="section-title">
+        🥗 Snacks & Chaats
+    </h2>
+
+    <p class="section-description">
+        Your favourite college canteen snacks,
+        all in one place.
+    </p>
+
+
+    <div class="food-container">
+
+        {% for name, price in menu.items() %}
+
+        {% if name not in ['Buttermilk', 'Lemon Tea', 'Green Tea', 'Ginger Tea', 'Tea', 'Coffee', 'Badam Milk', 'Horlicks/Boost'] %}
+
+        <div class="food-card">
+
+            <img
+                src="{{ url_for('static', filename='images/' + menu_images[name]) }}"
+                alt="{{ name }}"
+                onerror="this.onerror=null; this.src='https://placehold.co/400x250?text=SmartBite+Food';"
+            >
+
+            <div class="food-details">
+
+                <h3>{{ name }}</h3>
+
+                <p class="price">₹{{ price }}</p>
+
+                <form
+                    action="{{ url_for('add_to_cart', item_name=name) }}"
+                    method="POST"
+                >
+
+                    <button type="submit">
+                        + Add to Cart
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+
+<hr class="menu-divider">
+
+
+
+<!-- ================= BEVERAGES SECTION ================= -->
+
+<section class="menu-section" id="beverages">
+
+    <p class="section-label">
+        TAKE A REFRESHING BREAK
+    </p>
+
+    <h2 class="section-title">
+        🥤 Beverages
+    </h2>
+
+    <p class="section-description">
+        Refresh yourself with your favourite
+        hot and cold drinks.
+    </p>
+
+
+    <div class="food-container">
+
+        {% for name, price in menu.items() %}
+
+        {% if name in ['Buttermilk', 'Lemon Tea', 'Green Tea', 'Ginger Tea', 'Tea', 'Coffee', 'Badam Milk', 'Horlicks/Boost'] %}
+
+        <div class="food-card">
+
+            <img
+                src="{{ url_for('static', filename='images/' + menu_images[name]) }}"
+                alt="{{ name }}"
+                onerror="this.onerror=null; this.src='https://placehold.co/400x250?text=SmartBite+Drink';"
+            >
+
+            <div class="food-details">
+
+                <h3>{{ name }}</h3>
+
+                <p class="price">₹{{ price }}</p>
+
+                <form
+                    action="{{ url_for('add_to_cart', item_name=name) }}"
+                    method="POST"
+                >
+
+                    <button type="submit">
+                        + Add to Cart
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <h2>🍽 SmartBite</h2>
+
+    <div class="footer-line"></div>
+
+    <p>
+        Smart Canteen Pre-order & Queue Management System
+    </p>
+
+    <p>
+        Made for our college canteen ❤️
+    </p>
+
+</footer>
+
+
+
+<!-- ================= SERVICE WORKER ================= -->
+
+<script>
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", function () {
+
+        navigator.serviceWorker.register("/service-worker.js")
+
+            .then(function (registration) {
+
+                console.log(
+                    "SmartBite service worker registered:",
+                    registration.scope
+                );
+
+            })
+
+            .catch(function (error) {
+
+                console.log(
+                    "Service worker registration failed:",
+                    error
+                );
+
+            });
+
+    });
+
+}
+
+</script>
+
+
+</body>
+</html>

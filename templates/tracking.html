@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartBite - Track Order</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7f5;
+            color: #26332b;
+        }
+
+        header {
+            background: #176b45;
+            color: white;
+            padding: 22px 35px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            margin: 40px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            color: #176b45;
+        }
+
+        label {
+            display: block;
+            margin-top: 16px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background: #176b45;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #105334;
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #a00000;
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .order-info {
+            line-height: 1.8;
+        }
+
+        .status-list {
+            margin-top: 25px;
+            border-left: 4px solid #ddd;
+            padding-left: 20px;
+        }
+
+        .status-step {
+            margin: 25px 0;
+            color: #999;
+        }
+
+        .status-step.active {
+            color: #176b45;
+            font-weight: bold;
+        }
+
+        .status-step h3 {
+            margin-bottom: 5px;
+        }
+
+        .status-step p {
+            margin-top: 5px;
+            font-weight: normal;
+        }
+
+        .current-status {
+            background: #e5f3eb;
+            color: #176b45;
+            padding: 12px;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .back {
+            display: inline-block;
+            color: #176b45;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SmartBite</h1>
+    <p>Track Your Food Order</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Track Your Order</h2>
+
+        <p>Enter your Order ID and Roll Number to check your order status.</p>
+
+        <form method="POST" action="{{ url_for('track_order') }}">
+
+            <label>Order ID</label>
+            <input
+                type="number"
+                name="order_id"
+                min="1"
+                required
+                placeholder="Enter your Order ID"
+            >
+
+            <label>Roll Number</label>
+            <input
+                type="text"
+                name="roll_number"
+                required
+                placeholder="Enter your Roll Number"
+            >
+
+            <button type="submit">Track Order</button>
+
+        </form>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+    </div>
+
+    {% if order %}
+
+    <div class="card">
+
+        <h2>Order #{{ order['id'] }}</h2>
+
+        <div class="order-info">
+            <p><strong>Student:</strong> {{ order['student_name'] }}</p>
+            <p><strong>Total:</strong> ₹{{ order['total'] }}</p>
+        </div>
+
+        <div class="current-status">
+            Current Status: {{ order['status'] }}
+        </div>
+
+        <div class="status-list">
+
+            <div class="status-step active">
+                <h3>1. Pending</h3>
+                <p>Your order has been received.</p>
+            </div>
+
+            <div class="status-step
+                {% if order['status'] in ['Preparing', 'Ready'] %}active{% endif %}">
+                <h3>2. Preparing</h3>
+                <p>The canteen is preparing your food.</p>
+            </div>
+
+            <div class="status-step
+                {% if order['status'] == 'Ready' %}active{% endif %}">
+                <h3>3. Ready</h3>
+                <p>Your order is ready for collection.</p>
+            </div>
+
+        </div>
+
+        <h3>Ordered Items</h3>
+
+        <ul>
+            {% for item in items %}
+                <li>
+                    {{ item['item_name'] }}
+                    × {{ item['quantity'] }}
+                </li>
+            {% endfor %}
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('home') }}" class="back">
+        ← Back to Home
+    </a>
+
+</div>
+
+</body>
+</html>

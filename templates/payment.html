@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Demo Payment | SmartBite</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf3;
+            margin: 0;
+        }
+
+        nav {
+            background: #214d3b;
+            color: white;
+            padding: 20px 4%;
+        }
+
+        .box {
+            max-width: 450px;
+            background: white;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h1 {
+            color: #214d3b;
+        }
+
+        .qr {
+            width: 220px;
+            height: 220px;
+            margin: 20px auto;
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        .amount {
+            font-size: 25px;
+            font-weight: bold;
+            color: #214d3b;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: #214d3b;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .note {
+            color: #a15c00;
+            background: #fff3d6;
+            padding: 10px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🍽 SmartBite</h2>
+</nav>
+
+<div class="box">
+
+    <h1>QR Payment</h1>
+
+    <p>Scan the QR code below for our demo.</p>
+
+    <div class="qr">
+        <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=SMARTBITE-DEMO-PAYMENT"
+            width="220"
+            height="220"
+            alt="Demo QR Code"
+        >
+    </div>
+
+    <p class="amount">Amount: ₹{{ total }}</p>
+
+    <p class="note">
+        Demo payment only. No real money will be transferred.
+    </p>
+
+    <form method="POST" action="{{ url_for('confirm_demo_payment') }}">
+        <button type="submit">I Have Paid</button>
+    </form>
+
+    <p><a href="{{ url_for('checkout') }}">Back to Checkout</a></p>
+
+</div>
+
+</body>
+</html>

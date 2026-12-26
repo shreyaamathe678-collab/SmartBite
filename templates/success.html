@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartBite - Order Successful</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7f5;
+            color: #26332b;
+        }
+
+        header {
+            background: #176b45;
+            color: white;
+            padding: 22px 35px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            margin: 60px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .success-icon {
+            font-size: 55px;
+            color: #176b45;
+        }
+
+        h2 {
+            color: #176b45;
+        }
+
+        .details {
+            background: #e5f3eb;
+            padding: 18px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: left;
+            line-height: 1.9;
+        }
+
+        .button {
+            display: block;
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .track-button {
+            background: #176b45;
+            color: white;
+        }
+
+        .home-button {
+            background: #e5f3eb;
+            color: #176b45;
+        }
+
+        .button:hover {
+            opacity: 0.85;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>SmartBite</h1>
+    <p>Smart Canteen Pre-order System</p>
+</header>
+
+<div class="container">
+
+    <div class="card">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Order Placed Successfully!</h2>
+
+        <p>Thank you for ordering with SmartBite.</p>
+
+        <div class="details">
+
+            <p>
+                <strong>Order ID:</strong>
+                #{{ order_id }}
+            </p>
+
+            <p>
+                <strong>Student Name:</strong>
+                {{ student_name }}
+            </p>
+
+            <p>
+                <strong>Total Amount:</strong>
+                ₹{{ total }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                Pending
+            </p>
+
+        </div>
+
+        <p>You can track your order status using your Order ID and Roll Number.</p>
+
+        <a href="{{ url_for('track_order') }}"
+           class="button track-button">
+            Track Your Order
+        </a>
+
+        <a href="{{ url_for('home') }}"
+           class="button home-button">
+            Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+

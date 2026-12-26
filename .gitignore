@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+smartbite.db
+
+static/images.zip
+static/images/SCALEX_patent_representation_sheet_signed_dated_16-12-2026.pdf

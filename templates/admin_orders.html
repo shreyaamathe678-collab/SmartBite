@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SmartBite Admin Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #1e293b;
+        }
+
+        .subtitle {
+            color: #64748b;
+        }
+
+        /* DASHBOARD CARDS */
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .card p {
+            color: #64748b;
+            margin: 0 0 12px;
+        }
+
+        .card h2 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .blue {
+            color: #2563eb;
+        }
+
+        .green {
+            color: #16a34a;
+        }
+
+        .orange {
+            color: #d97706;
+        }
+
+        .purple {
+            color: #7c3aed;
+        }
+
+        .red {
+            color: #dc2626;
+        }
+
+        /* ORDER CARDS */
+
+        .order-card {
+            background: white;
+            padding: 22px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .status {
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .Pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .Preparing {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .Ready {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        /* ORDER TABLE */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 11px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+        /* PAYMENT DETAILS */
+
+.payment-info {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 18px 0;
+}
+
+.payment-info h4 {
+    margin-top: 0;
+    color: #1e293b;
+}
+
+.payment-info p {
+    margin: 9px 0;
+    color: #475569;
+}
+
+.payment-label {
+    font-weight: bold;
+    color: #1e293b;
+}
+        /* STATUS FORM */
+
+        select {
+            padding: 9px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin: 8px;
+        }
+
+        button {
+            padding: 10px 16px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        /* FOOTER LINKS */
+
+        .actions {
+            margin-top: 25px;
+        }
+
+        a {
+            color: #2563eb;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+
+        .empty {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 750px) {
+            .dashboard {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 450px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>SmartBite Admin Dashboard</h1>
+
+    <p class="subtitle">
+        Manage canteen orders and monitor sales.
+    </p>
+
+    <!-- FIVE DASHBOARD CARDS -->
+
+    <div class="dashboard">
+
+        <div class="card">
+            <p>Total Orders</p>
+            <h2 class="blue">{{ total_orders }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Total Revenue</p>
+            <h2 class="green">₹{{ total_revenue }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Pending Orders</p>
+            <h2 class="orange">{{ pending_orders }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Preparing Orders</p>
+            <h2 class="red">{{ preparing_orders }}</h2>
+        </div>
+
+        <div class="card">
+            <p>Ready Orders</p>
+            <h2 class="purple">{{ ready_orders }}</h2>
+        </div>
+
+    </div>
+
+    <!-- ALL CUSTOMER ORDERS -->
+
+    <h2>All Customer Orders</h2>
+
+    {% if orders %}
+
+        {% for order in orders %}
+
+        <div class="order-card">
+
+            <div class="order-header">
+
+                <div>
+
+                    <h3>Order #{{ order['id'] }}</h3>
+
+                    <p>
+                        <strong>Student:</strong>
+                        {{ order['student_name'] }}
+                    </p>
+
+                    <p>
+                        <strong>Roll Number:</strong>
+                        {{ order['roll_number'] }}
+                    </p>
+
+                </div>
+
+                <div>
+                    <span class="status {{ order['status'] }}">
+                        {{ order['status'] }}
+                    </span>
+                </div>
+
+            </div>
+
+            <h4>Ordered Items</h4>
+
+            <table>
+
+                <tr>
+                    <th>Food Item</th>
+                    <th>Quantity</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                </tr>
+
+                {% for item in items %}
+
+                    {% if item['order_id'] == order['id'] %}
+
+                    <tr>
+                        <td>{{ item['item_name'] }}</td>
+                        <td>{{ item['quantity'] }}</td>
+                        <td>₹{{ item['price'] }}</td>
+                        <td>
+                            ₹{{ item['quantity'] * item['price'] }}
+                        </td>
+                    </tr>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </table>
+
+            <h3>
+    Total Amount: ₹{{ order['total'] }}
+</h3>
+
+<!-- PAYMENT DETAILS -->
+
+<div class="payment-info">
+
+    <h4>Payment Details</h4>
+
+    <p>
+        <span class="payment-label">Payment Method:</span>
+        {{ order['payment_method'] or 'Not recorded' }}
+    </p>
+
+    <p>
+        <span class="payment-label">Payment Status:</span>
+        {{ order['payment_status'] or 'Not recorded' }}
+    </p>
+
+</div>
+
+<!-- UPDATE STATUS -->
+
+            <!-- UPDATE STATUS -->
+
+            <form method="POST"
+                  action="{{ url_for('update_status', order_id=order['id']) }}">
+
+                <label>
+                    <strong>Update Status:</strong>
+                </label>
+
+                <select name="status" required>
+
+                    <option value="Pending"
+                        {% if order['status'] == 'Pending' %}selected{% endif %}>
+                        Pending
+                    </option>
+
+                    <option value="Preparing"
+                        {% if order['status'] == 'Preparing' %}selected{% endif %}>
+                        Preparing
+                    </option>
+
+                    <option value="Ready"
+                        {% if order['status'] == 'Ready' %}selected{% endif %}>
+                        Ready
+                    </option>
+
+                </select>
+
+                <button type="submit">
+                    Update Status
+                </button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No orders yet!</h3>
+            <p>New customer orders will appear here.</p>
+        </div>
+
+    {% endif %}
+
+    <!-- NAVIGATION -->
+
+    <div class="actions">
+
+        <a href="{{ url_for('home') }}">
+            Back to Home
+        </a>
+
+        <a href="{{ url_for('admin_logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

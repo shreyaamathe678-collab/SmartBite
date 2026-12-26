@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart | SmartBite</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #fffaf3;
+        }
+
+        nav {
+            background: #214d3b;
+            color: white;
+            padding: 22px 4%;
+        }
+
+        .cart-box {
+            background: white;
+            max-width: 1050px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h1 {
+            text-align: center;
+            color: #214d3b;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        button, .btn {
+            background: #214d3b;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .remove {
+            background: #bd3939;
+        }
+
+        .total {
+            text-align: right;
+            color: #214d3b;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>🍽 SmartBite</h2>
+</nav>
+
+<div class="cart-box">
+
+    <h1>My Shopping Cart</h1>
+
+    {% if items %}
+
+        {% for item in items %}
+
+        <div class="item">
+
+            <div>
+                <h3>{{ item.name }}</h3>
+                <p>₹{{ item.price }} × {{ item.quantity }}</p>
+            </div>
+
+            <div class="actions">
+
+                <form action="{{ url_for('update_quantity', item_name=item.name, action='decrease') }}"
+                      method="POST">
+                    <button type="submit">−</button>
+                </form>
+
+                <strong>{{ item.quantity }}</strong>
+
+                <form action="{{ url_for('update_quantity', item_name=item.name, action='increase') }}"
+                      method="POST">
+                    <button type="submit">+</button>
+                </form>
+
+                <form action="{{ url_for('remove_item', item_name=item.name) }}"
+                      method="POST">
+                    <button class="remove" type="submit">Remove</button>
+                </form>
+
+            </div>
+
+            <strong>₹{{ item.subtotal }}</strong>
+
+        </div>
+
+        {% endfor %}
+
+        <h2 class="total">Total: ₹{{ total }}</h2>
+
+        <div class="actions">
+
+            <a class="btn" href="{{ url_for('home') }}">
+                Continue Shopping
+            </a>
+
+            <form action="{{ url_for('clear_cart') }}" method="POST">
+                <button type="submit">Clear Cart</button>
+            </form>
+
+            <a class="btn" href="{{ url_for('checkout') }}">
+                Proceed to Checkout
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <p style="text-align:center;">Your cart is empty.</p>
+
+        <p style="text-align:center;">
+            <a class="btn" href="{{ url_for('home') }}">Explore Menu</a>
+        </p>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

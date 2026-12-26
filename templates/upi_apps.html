@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Choose UPI App | SmartBite</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf3;
+            margin: 0;
+            padding: 40px 15px;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            max-width: 450px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #205342;
+        }
+
+        .app-option {
+            display: block;
+            text-align: left;
+            padding: 18px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .app-option:hover {
+            background: #f5faf7;
+            border-color: #205342;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #205342;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .note {
+            color: #777;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Select UPI App</h1>
+
+        <p>Choose your preferred payment app.</p>
+
+        <form method="POST" action="{{ url_for('upi_payment') }}">
+
+            <label class="app-option">
+                <input type="radio" name="upi_app"
+                       value="Google Pay" required>
+                <strong>Google Pay</strong>
+            </label>
+
+            <label class="app-option">
+                <input type="radio" name="upi_app"
+                       value="PhonePe">
+                <strong>PhonePe</strong>
+            </label>
+
+            <label class="app-option">
+                <input type="radio" name="upi_app"
+                       value="Paytm">
+                <strong>Paytm</strong>
+            </label>
+
+            <button type="submit">Continue</button>
+
+        </form>
+
+        <p class="note">
+            Demo only. No real payment will be made.
+        </p>
+
+    </div>
+
+</body>
+</html>
